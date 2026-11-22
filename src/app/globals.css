@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy-950: #07142a;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #132a4b;
+  --color-navy-700: #1d3a63;
+  --color-navy-600: #2b4d7e;
+  --color-steel: #5b7499;
+  --color-mist: #c9d4e3;
+  --color-cloud: #f4f6f9;
+  --color-paper: #fafbfc;
+  --color-line: #e3e8ef;
+  --color-ink: #1c2533;
+  --color-muted: #5c6878;
+
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.7;
+  }
+  h1, h2, h3 {
+    @apply font-serif text-navy-900;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  ::selection { background: var(--color-mist); color: var(--color-navy-900); }
+  :focus-visible {
+    outline: 2px solid var(--color-navy-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+
+  .section { @apply py-24 sm:py-32; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-navy-600;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-navy-600;
+  }
+  .eyebrow-light { @apply text-mist; }
+  .eyebrow-light::before { @apply bg-mist; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-sm px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300;
+  }
+  .btn-primary { @apply bg-navy-900 text-white hover:bg-navy-700; }
+  .btn-outline { @apply border border-navy-900/20 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white; }
+  .btn-light { @apply bg-white text-navy-900 hover:bg-mist; }
+  .btn-outline-light { @apply border border-white/30 text-white hover:border-white hover:bg-white hover:text-navy-900; }
+
+  .card {
+    @apply rounded-sm border border-line bg-white transition-all duration-500;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-navy-600/30 hover:shadow-[0_18px_40px_-24px_rgba(11,31,58,0.35)];
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line bg-cloud px-3 py-1 text-xs font-medium text-navy-800;
+  }
+}
+
+/* Entrance animation: elements fade and lift once as they scroll into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.9s var(--ease-elegant),
+      transform 0.9s var(--ease-elegant);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Above-the-fold content animates on load with CSS alone, so it never waits for JavaScript. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-load] {
+    animation: fade-up 0.9s var(--ease-elegant) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+}
