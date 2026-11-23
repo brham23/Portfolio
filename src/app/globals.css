@@ -81,8 +81,6 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-  /* The custom cursor replaces the system pointer only where it is active. */
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 
 @layer components {

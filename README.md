@@ -37,5 +37,5 @@ All text lives in [`src/content/profile.ts`](src/content/profile.ts):
 
 ## Motion and accessibility
 
-Animations respect the visitor's "reduce motion" setting. The custom cursor only appears with a mouse or trackpad,
+Animations respect the visitor's "reduce motion" setting,
 and the short intro loader plays once per browser session (never for reduced-motion visitors or without JavaScript).

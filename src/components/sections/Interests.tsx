@@ -42,7 +42,6 @@ export default function Interests() {
                     onMouseEnter={() => setActive(i)}
                     onFocus={() => setActive(i)}
                     onClick={() => setActive(i)}
-                    data-cursor="View"
                     className="group flex w-full items-center gap-5 py-6 text-left sm:gap-8 sm:py-8"
                   >
                     <span className={`w-8 shrink-0 font-sans text-xs transition-colors ${isActive ? "text-electric-soft" : "text-white/40"}`}>

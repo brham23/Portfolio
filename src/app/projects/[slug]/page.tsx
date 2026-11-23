@@ -146,7 +146,6 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <Link
         href={`/projects/${next.slug}/`}
-        data-cursor="Next"
         className="group block bg-midnight py-20 text-white transition-colors duration-700 hover:bg-midnight-3 sm:py-28"
       >
         <div className="shell flex items-end justify-between gap-8">

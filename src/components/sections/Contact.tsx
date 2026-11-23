@@ -37,7 +37,6 @@ export default function Contact() {
             <Magnetic strength={0.4}>
               <a
                 href={`mailto:${contact.email}`}
-                data-cursor="Write"
                 className="group relative grid size-44 place-items-center overflow-hidden rounded-full bg-electric text-center font-display text-lg font-semibold tracking-tight sm:size-52"
               >
                 <span className="absolute inset-0 translate-y-full rounded-full bg-white transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0" />

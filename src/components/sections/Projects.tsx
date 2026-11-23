@@ -27,7 +27,7 @@ export default function Projects() {
             const flip = i % 2 === 1;
             return (
               <li key={p.slug}>
-                <Link href={`/projects/${p.slug}/`} data-cursor="Open" className="group grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <Link href={`/projects/${p.slug}/`} className="group grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                   <Reveal className={`lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : ""}`}>
                     <div className="relative">
                       <ProjectVisual kind={p.visual} className="aspect-[4/3] rounded-[2rem] sm:aspect-[16/11]" />
