@@ -1,110 +1,119 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-navy-950: #07142a;
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #132a4b;
-  --color-navy-700: #1d3a63;
-  --color-navy-600: #2b4d7e;
-  --color-steel: #5b7499;
-  --color-mist: #c9d4e3;
-  --color-cloud: #f4f6f9;
-  --color-paper: #fafbfc;
-  --color-line: #e3e8ef;
-  --color-ink: #1c2533;
-  --color-muted: #5c6878;
+  --color-midnight: #0a1022;
+  --color-midnight-2: #101935;
+  --color-midnight-3: #18234a;
+  --color-charcoal: #131519;
+  --color-ivory: #f5f2eb;
+  --color-paper: #fbf9f4;
+  --color-electric: #3460ff;
+  --color-electric-2: #5b80ff;
+  --color-electric-soft: #a9bcff;
+  --color-silver: #aeb4c0;
+  --color-stone: #636a77;
+  --color-line: #e3ddd0;
 
-  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+  --animate-scroll-dot: scroll-dot 2s var(--ease-out-expo) infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 26s ease-in-out infinite alternate-reverse;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(6%, -8%, 0) scale(1.08); }
+    100% { transform: translate3d(-6%, 6%, 0) scale(0.96); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.6); opacity: 0.8; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes scroll-dot {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(18px); opacity: 0; }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
   body {
-    @apply bg-paper font-sans text-ink antialiased;
-    line-height: 1.7;
+    @apply bg-paper font-sans text-charcoal antialiased;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 {
-    @apply font-serif text-navy-900;
+  h1, h2, h3, h4 {
+    @apply font-display;
     font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
-  ::selection { background: var(--color-mist); color: var(--color-navy-900); }
+  ::selection { background: var(--color-electric); color: #fff; }
   :focus-visible {
-    outline: 2px solid var(--color-navy-600);
+    outline: 2px solid var(--color-electric);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
+  /* The custom cursor replaces the system pointer only where it is active. */
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 
 @layer components {
-  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .shell { @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12; }
 
-  .section { @apply py-24 sm:py-32; }
+  .label {
+    @apply inline-flex items-center gap-2.5 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.28em];
+  }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-navy-600;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply block h-px w-8 bg-navy-600;
-  }
-  .eyebrow-light { @apply text-mist; }
-  .eyebrow-light::before { @apply bg-mist; }
+  .serif-accent { @apply font-serif font-normal italic tracking-normal; }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-sm px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300;
-  }
-  .btn-primary { @apply bg-navy-900 text-white hover:bg-navy-700; }
-  .btn-outline { @apply border border-navy-900/20 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white; }
-  .btn-light { @apply bg-white text-navy-900 hover:bg-mist; }
-  .btn-outline-light { @apply border border-white/30 text-white hover:border-white hover:bg-white hover:text-navy-900; }
-
-  .card {
-    @apply rounded-sm border border-line bg-white transition-all duration-500;
-  }
-  .card-hover {
-    @apply hover:-translate-y-1 hover:border-navy-600/30 hover:shadow-[0_18px_40px_-24px_rgba(11,31,58,0.35)];
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-sm font-semibold tracking-wide transition-colors duration-500;
   }
 
-  .tag {
-    @apply inline-flex items-center rounded-full border border-line bg-cloud px-3 py-1 text-xs font-medium text-navy-800;
+  /* Hairline grain overlay to give large flat areas a printed, premium texture. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--outline-color, rgb(255 255 255 / 0.3));
   }
 }
 
-/* Entrance animation: elements fade and lift once as they scroll into view. */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity 0.9s var(--ease-elegant),
-      transform 0.9s var(--ease-elegant);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .js [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Above-the-fold content animates on load with CSS alone, so it never waits for JavaScript. */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal-load] {
-    animation: fade-up 0.9s var(--ease-elegant) both;
-    animation-delay: var(--reveal-delay, 0ms);
-  }
-}
+/* Repeat visits / reduced motion / no JavaScript: never show the intro overlay. */
+html[data-intro="skip"] [data-loader] { display: none; }

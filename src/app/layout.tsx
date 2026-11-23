@@ -1,17 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { contact, education, person, site } from "@/content/profile";
 import { asset } from "@/lib/asset";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import RevealObserver from "@/components/RevealObserver";
+import MotionProvider from "@/components/motion/MotionProvider";
+import Loader from "@/components/motion/Loader";
+import Cursor from "@/components/motion/Cursor";
+import { introScript } from "@/components/motion/intro";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sourceSerif = Source_Serif_4({
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-inter-tight", display: "swap" });
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-source-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -21,11 +26,11 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [
     "Brhampal Singh",
-    "marketing professional",
+    "marketing",
     "business development",
     "brand management",
     "product marketing",
-    "BBA MBA marketing",
+    "Integrated BBA MBA",
     "Guru Nanak Dev University",
     "Amritsar",
   ],
@@ -37,14 +42,14 @@ export const metadata: Metadata = {
     description: site.description,
     url: "/",
     locale: "en_IN",
-    images: [{ url: asset(person.photo), width: 377, height: 490, alt: person.name }],
+    images: [{ url: asset(person.photo), width: person.photoSize.width, height: person.photoSize.height, alt: person.name }],
   },
   twitter: { card: "summary", title: site.title, description: site.description },
   robots: { index: true, follow: true },
   icons: { icon: asset("/icon.svg") },
 };
 
-export const viewport: Viewport = { themeColor: "#0b1f3a", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a1022", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -57,29 +62,36 @@ const jsonLd = {
   telephone: contact.phoneHref,
   address: { "@type": "PostalAddress", addressLocality: "Amritsar", addressRegion: "Punjab", addressCountry: "IN" },
   knowsLanguage: contact.languages,
-  affiliation: { "@type": "CollegeOrUniversity", name: education.institution },
+  affiliation: { "@type": "CollegeOrUniversity", name: `${education.institution}, ${education.city}` },
   knowsAbout: ["Marketing", "Brand Management", "Business Development", "Consumer Behaviour", "Market Research"],
   ...(contact.linkedin && { sameAs: [contact.linkedin] }),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${inter.variable} ${interTight.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
-        {/* Enables entrance animations only when JavaScript runs, so content is never hidden without it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <noscript>
+          <style>{`[data-loader]{display:none!important}`}</style>
+        </noscript>
       </head>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-midnight"
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
-        <Footer />
-        <RevealObserver />
+        <MotionProvider>
+          <Loader />
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+          <Cursor />
+        </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

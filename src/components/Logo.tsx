@@ -1,19 +1,19 @@
-import { person } from "@/content/profile";
-
-export default function Logo({ light = false }: { light?: boolean }) {
+/** Monogram + wordmark, designed for dark backgrounds. */
+export default function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-3">
       <span
         aria-hidden="true"
-        className={`grid size-9 place-items-center rounded-sm font-serif text-[0.95rem] font-semibold tracking-wide ${
-          light ? "bg-white text-navy-900" : "bg-navy-900 text-white"
-        }`}
+        className="relative grid size-10 place-items-center overflow-hidden rounded-full bg-white font-display text-sm font-bold tracking-tight text-midnight"
       >
-        {person.initials}
+        BS
+        <span className="absolute right-1.5 bottom-1.5 size-1.5 rounded-full bg-electric" />
       </span>
-      <span className={`font-serif text-lg font-semibold tracking-tight ${light ? "text-white" : "text-navy-900"}`}>
-        {person.name}
-      </span>
+      {!compact && (
+        <span className="hidden font-display text-[0.95rem] font-semibold tracking-tight text-white sm:block">
+          Brhampal Singh
+        </span>
+      )}
     </span>
   );
 }

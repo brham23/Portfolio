@@ -1,106 +1,134 @@
-import { ArrowUpRight, Download, Languages, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Download, MapPin, Phone } from "lucide-react";
 import { contact } from "@/content/profile";
 import { asset } from "@/lib/asset";
+import SectionLabel from "@/components/ui/SectionLabel";
+import SplitWords from "@/components/motion/SplitWords";
+import Reveal from "@/components/motion/Reveal";
+import Magnetic from "@/components/motion/Magnetic";
+import CopyButton from "@/components/ui/CopyButton";
 import LinkedInIcon from "@/components/ui/LinkedInIcon";
 
 export default function Contact() {
-  const methods = [
-    { label: "Email", value: contact.email, href: `mailto:${contact.email}`, Icon: Mail },
-    { label: "Phone", value: contact.phoneDisplay, href: `tel:${contact.phoneHref}`, Icon: Phone },
-  ];
-
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section bg-navy-950 text-white">
-      <div className="container-x">
-        <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <div data-reveal>
-            <p className="eyebrow eyebrow-light">Contact</p>
-            <h2 id="contact-title" className="mt-5 text-4xl text-white sm:text-6xl">
-              Let&rsquo;s start a conversation.
-            </h2>
-            <p className="mt-8 max-w-xl font-serif text-2xl leading-snug text-mist">{contact.closing}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={`mailto:${contact.email}`} className="btn btn-light">
-                <Mail className="size-4" aria-hidden="true" />
-                Email Me
+    <section id="contact" aria-labelledby="contact-title" className="grain relative isolate overflow-hidden bg-midnight pt-28 pb-20 text-white sm:pt-40">
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-1/3 left-1/2 -z-10 size-[70rem] -translate-x-1/2 animate-drift rounded-full bg-electric/25 blur-[160px]" />
+
+      <div className="shell">
+        <SectionLabel index="07" dark>
+          Contact
+        </SectionLabel>
+
+        <h2 id="contact-title" className="mt-10 text-[clamp(2.8rem,8vw,8.5rem)] leading-[0.9] tracking-[-0.055em]">
+          <SplitWords text="Have An Opportunity?" className="block" />
+          <SplitWords
+            text="Let's Create Something Meaningful."
+            className="block text-white/90 lg:pl-[12%]"
+            delay={0.2}
+            accent={["Meaningful."]}
+            accentClassName="serif-accent text-electric-soft"
+          />
+        </h2>
+
+        <div className="mt-16 grid items-center gap-12 lg:mt-20 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6">
+            <p className="max-w-lg text-xl leading-relaxed text-silver">{contact.text}</p>
+          </Reveal>
+          <Reveal delay={0.15} className="flex lg:col-span-5 lg:col-start-8 lg:justify-end">
+            <Magnetic strength={0.4}>
+              <a
+                href={`mailto:${contact.email}`}
+                data-cursor="Write"
+                className="group relative grid size-44 place-items-center overflow-hidden rounded-full bg-electric text-center font-display text-lg font-semibold tracking-tight sm:size-52"
+              >
+                <span className="absolute inset-0 translate-y-full rounded-full bg-white transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0" />
+                <span className="relative flex flex-col items-center gap-2 transition-colors duration-500 group-hover:text-midnight">
+                  <ArrowUpRight className="size-7 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
+                  Email Me
+                </span>
               </a>
-              <a href={`tel:${contact.phoneHref}`} className="btn btn-outline-light">
-                <Phone className="size-4" aria-hidden="true" />
-                Call {contact.phoneDisplay}
+            </Magnetic>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1}>
+          <div className="mt-20 border-t border-white/10 pt-10">
+            <p className="text-xs uppercase tracking-[0.24em] text-white/50">Write to me</p>
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <a
+                href={`mailto:${contact.email}`}
+                className="group w-fit font-display text-[clamp(1.6rem,4.5vw,4rem)] font-semibold tracking-[-0.04em] break-all"
+              >
+                <span className="bg-gradient-to-r from-electric-soft to-electric-soft bg-[length:0%_3px] bg-left-bottom bg-no-repeat transition-[background-size] duration-700 group-hover:bg-[length:100%_3px]">
+                  {contact.email}
+                </span>
               </a>
-              {contact.resume && (
-                <a href={asset(contact.resume)} download className="btn btn-outline-light">
-                  <Download className="size-4" aria-hidden="true" />
-                  Download Resume
-                </a>
-              )}
+              <CopyButton value={contact.email} label="Copy email" />
             </div>
           </div>
+        </Reveal>
 
-          <ul data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties} className="divide-y divide-white/10 border-y border-white/10">
-            {methods.map(({ label, value, href, Icon }) => (
-              <li key={label}>
-                <a href={href} className="group flex items-center gap-5 py-6">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-sm border border-white/15 text-mist transition-colors group-hover:border-white group-hover:bg-white group-hover:text-navy-950">
-                    <Icon className="size-[1.1rem]" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">{label}</span>
-                    <span className="mt-1 block truncate text-lg text-white">{value}</span>
-                  </span>
-                  <ArrowUpRight className="size-5 shrink-0 text-mist/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-
-            <li>
-              {contact.linkedin ? (
-                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 py-6">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-sm border border-white/15 text-mist transition-colors group-hover:border-white group-hover:bg-white group-hover:text-navy-950">
-                    <LinkedInIcon className="size-4" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">LinkedIn</span>
-                    <span className="mt-1 block text-lg text-white">
-                      View profile<span className="sr-only"> (opens in a new tab)</span>
-                    </span>
-                  </span>
-                  <ArrowUpRight className="size-5 shrink-0 text-mist/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden="true" />
-                </a>
-              ) : (
-                <div className="flex items-center gap-5 py-6">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-sm border border-dashed border-white/20 text-mist/60">
-                    <LinkedInIcon className="size-4" />
-                  </span>
-                  <span>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">LinkedIn</span>
-                    <span className="mt-1 block text-lg text-mist/70">Profile link coming soon</span>
-                  </span>
-                </div>
-              )}
-            </li>
-
-            <li className="flex items-center gap-5 py-6">
-              <span className="grid size-11 shrink-0 place-items-center rounded-sm border border-white/15 text-mist">
-                <MapPin className="size-[1.1rem]" aria-hidden="true" />
-              </span>
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <li className="bg-midnight">
+            <a href={`tel:${contact.phoneHref}`} className="group flex h-full flex-col gap-6 p-7 transition-colors hover:bg-midnight-2">
+              <Phone className="size-5 text-electric-soft" aria-hidden="true" />
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">Location</span>
-                <span className="mt-1 block text-lg text-white">{contact.location}</span>
+                <span className="block text-xs uppercase tracking-[0.2em] text-white/50">Phone</span>
+                <span className="mt-1 block text-lg">{contact.phoneDisplay}</span>
               </span>
-            </li>
-
-            <li className="flex items-center gap-5 py-6">
-              <span className="grid size-11 shrink-0 place-items-center rounded-sm border border-white/15 text-mist">
-                <Languages className="size-[1.1rem]" aria-hidden="true" />
-              </span>
+            </a>
+          </li>
+          <li className="bg-midnight">
+            {contact.linkedin ? (
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col gap-6 p-7 transition-colors hover:bg-midnight-2">
+                <LinkedInIcon className="size-5 text-electric-soft" />
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-white/50">LinkedIn</span>
+                  <span className="mt-1 block text-lg">
+                    View profile<span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </span>
+              </a>
+            ) : (
+              <div className="flex h-full flex-col gap-6 p-7">
+                <LinkedInIcon className="size-5 text-white/40" />
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-white/50">LinkedIn</span>
+                  <span className="mt-1 block text-lg text-white/50">Profile coming soon</span>
+                </span>
+              </div>
+            )}
+          </li>
+          <li className="bg-midnight">
+            <div className="flex h-full flex-col gap-6 p-7">
+              <MapPin className="size-5 text-electric-soft" aria-hidden="true" />
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">Languages</span>
-                <span className="mt-1 block text-lg text-white">{contact.languages.join(" · ")}</span>
+                <span className="block text-xs uppercase tracking-[0.2em] text-white/50">Location</span>
+                <span className="mt-1 block text-lg">{contact.location}</span>
               </span>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </li>
+          <li className="bg-midnight">
+            {contact.resume ? (
+              <a href={asset(contact.resume)} download className="group flex h-full flex-col gap-6 p-7 transition-colors hover:bg-midnight-2">
+                <Download className="size-5 text-electric-soft" aria-hidden="true" />
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-white/50">Resume</span>
+                  <span className="mt-1 block text-lg">Download PDF</span>
+                </span>
+              </a>
+            ) : (
+              <div className="flex h-full flex-col gap-6 p-7">
+                <span className="font-display text-sm font-semibold text-electric-soft" aria-hidden="true">
+                  EN · PA · HI · DE
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-white/50">Languages</span>
+                  <span className="mt-1 block text-lg">{contact.languages.join(", ")}</span>
+                </span>
+              </div>
+            )}
+          </li>
+        </ul>
       </div>
     </section>
   );

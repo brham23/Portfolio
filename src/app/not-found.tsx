@@ -2,12 +2,16 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="container-x flex min-h-[70vh] flex-col items-start justify-center pt-24">
-      <p className="eyebrow">Page not found</p>
-      <h1 className="mt-5 text-5xl">This page doesn&rsquo;t exist.</h1>
-      <Link href="/" className="btn btn-primary mt-10">
-        Return to the portfolio
-      </Link>
+    <section className="grain relative flex min-h-svh flex-col items-start justify-center bg-midnight text-white">
+      <div className="shell">
+        <p className="label text-electric-soft">404</p>
+        <h1 className="mt-6 text-[clamp(3rem,9vw,9rem)] leading-[0.9]">
+          Lost the <span className="serif-accent text-electric-soft">thread.</span>
+        </h1>
+        <Link href="/" className="btn mt-12 bg-white text-midnight hover:bg-electric hover:text-white">
+          Back to the portfolio
+        </Link>
+      </div>
     </section>
   );
 }
