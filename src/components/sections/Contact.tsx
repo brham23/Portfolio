@@ -7,6 +7,8 @@ import Reveal from "@/components/motion/Reveal";
 import Magnetic from "@/components/motion/Magnetic";
 import CopyButton from "@/components/ui/CopyButton";
 import LinkedInIcon from "@/components/ui/LinkedInIcon";
+import GitHubIcon from "@/components/ui/GitHubIcon";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 export default function Contact() {
   return (
@@ -66,13 +68,42 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           <li className="bg-midnight">
             <a href={`tel:${contact.phoneHref}`} className="group flex h-full flex-col gap-6 p-7 transition-colors hover:bg-midnight-2">
               <Phone className="size-5 text-electric-soft" aria-hidden="true" />
               <span>
                 <span className="block text-xs uppercase tracking-[0.2em] text-white/50">Phone</span>
                 <span className="mt-1 block text-lg">{contact.phoneDisplay}</span>
+              </span>
+            </a>
+          </li>
+          <li className="bg-midnight">
+            <a
+              href={`https://wa.me/${contact.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col gap-6 p-7 transition-colors hover:bg-midnight-2"
+            >
+              <WhatsAppIcon className="size-5 text-electric-soft" />
+              <span>
+                <span className="block text-xs uppercase tracking-[0.2em] text-white/50">WhatsApp</span>
+                <span className="mt-1 block text-lg">
+                  {contact.phoneDisplay}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li className="bg-midnight">
+            <a href={contact.github} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col gap-6 p-7 transition-colors hover:bg-midnight-2">
+              <GitHubIcon className="size-5 text-electric-soft" />
+              <span>
+                <span className="block text-xs uppercase tracking-[0.2em] text-white/50">GitHub</span>
+                <span className="mt-1 block text-lg">
+                  {contact.github.replace("https://", "")}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
               </span>
             </a>
           </li>

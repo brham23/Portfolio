@@ -63,7 +63,7 @@ const jsonLd = {
   knowsLanguage: contact.languages,
   affiliation: { "@type": "CollegeOrUniversity", name: `${education.institution}, ${education.city}` },
   knowsAbout: ["Marketing", "Brand Management", "Business Development", "Consumer Behaviour", "Market Research"],
-  ...(contact.linkedin && { sameAs: [contact.linkedin] }),
+  sameAs: [contact.github, ...(contact.linkedin ? [contact.linkedin] : [])],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

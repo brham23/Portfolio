@@ -31,6 +31,9 @@ export const contact = {
   email: "brham0000@gmail.com",
   phoneDisplay: "+91 82848 58914",
   phoneHref: "+918284858914",
+  /** WhatsApp uses the same number: country code + number, digits only. */
+  whatsapp: "918284858914",
+  github: "https://github.com/brham23",
   location: "Amritsar, Punjab, India",
   /**
    * Paste the full LinkedIn profile URL here once available, e.g. "https://www.linkedin.com/in/your-handle/".
