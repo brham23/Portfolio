@@ -3,7 +3,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import SplitWords from "@/components/motion/SplitWords";
 import HighlightText from "@/components/motion/HighlightText";
 import Reveal from "@/components/motion/Reveal";
-import PortraitStrips from "@/components/visuals/PortraitStrips";
+import MindsetCard from "@/components/visuals/MindsetCard";
 
 export default function About() {
   return (
@@ -22,8 +22,8 @@ export default function About() {
         </h2>
 
         <div className="mt-20 grid gap-16 lg:mt-28 lg:grid-cols-12 lg:gap-10">
-          <div className="mx-auto w-full max-w-sm lg:col-span-4 lg:mx-0 lg:max-w-none">
-            <PortraitStrips />
+          <div className="w-full lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <MindsetCard />
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
