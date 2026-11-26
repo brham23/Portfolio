@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarCheck, MapPin } from "lucide-react";
 import { person } from "@/content/profile";
 import { asset } from "@/lib/asset";
 import { EASE } from "@/components/motion/Reveal";
@@ -155,6 +155,13 @@ export default function Hero() {
                   Let&rsquo;s Connect
                 </a>
               </Magnetic>
+              <a
+                href="#book"
+                className="group inline-flex items-center gap-2 rounded-full bg-electric/15 px-4 py-2.5 text-sm font-medium text-electric-soft ring-1 ring-electric/50 transition-colors hover:bg-electric hover:text-white"
+              >
+                <CalendarCheck className="size-4" aria-hidden="true" />
+                Book an Appointment
+              </a>
             </motion.div>
           </div>
         </div>

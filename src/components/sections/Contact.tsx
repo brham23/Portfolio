@@ -9,6 +9,7 @@ import CopyButton from "@/components/ui/CopyButton";
 import LinkedInIcon from "@/components/ui/LinkedInIcon";
 import GitHubIcon from "@/components/ui/GitHubIcon";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import BookAppointment from "@/components/ui/BookAppointment";
 
 export default function Contact() {
   return (
@@ -50,6 +51,10 @@ export default function Contact() {
             </Magnetic>
           </Reveal>
         </div>
+
+        <Reveal delay={0.1} className="mt-20">
+          <BookAppointment />
+        </Reveal>
 
         <Reveal delay={0.1}>
           <div className="mt-20 border-t border-white/10 pt-10">
