@@ -39,7 +39,7 @@ export const contact = {
    * Paste the full LinkedIn profile URL here once available, e.g. "https://www.linkedin.com/in/your-handle/".
    * While it is null, the site shows a neutral "profile coming soon" note instead of a link.
    */
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/brhampal-singh-a73a2a3aa/" as string | null,
   /**
    * Path to a resume PDF placed in /public (e.g. "/Brhampal-Singh-Resume.pdf").
    * The download button only appears once this is set.
